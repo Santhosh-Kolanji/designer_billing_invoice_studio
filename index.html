@@ -110,16 +110,20 @@
       </div>
 
       <!-- Nav Tabs -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-medium">
-        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="px-3.5 py-1.5 rounded-lg bg-white text-indigo-600 shadow-sm font-semibold transition" data-lang-en="Dashboard" data-lang-ta="டாஷ்போர்டு">Dashboard</button>
-        <button onclick="switchTab('createBill')" id="nav-createBill" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-lang-en="Create Bill" data-lang-ta="புதிய ரசீது">Create Bill</button>
-        <button onclick="switchTab('allBills')" id="nav-allBills" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-lang-en="All Invoices" data-lang-ta="அனைத்து பில்கள்">All Invoices</button>
-        <button onclick="switchTab('incomeLedger')" id="nav-incomeLedger" class="px-3.5 py-1.5 rounded-lg text-emerald-700 hover:text-emerald-900 bg-emerald-50/80 font-bold transition flex items-center gap-1">
-          <span>💰</span>
-          <span data-lang-en="Late Payments / Income" data-lang-ta="தாமத வரவு / வருமானம்">Late Payments / Income</span>
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-medium">
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="px-3 py-1.5 rounded-lg bg-white text-indigo-600 shadow-sm font-semibold transition" data-lang-en="Dashboard" data-lang-ta="டாஷ்போர்டு">Dashboard</button>
+        <button onclick="switchTab('createBill')" id="nav-createBill" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-lang-en="Create Bill" data-lang-ta="புதிய ரசீது">Create Bill</button>
+        <button onclick="switchTab('allBills')" id="nav-allBills" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-lang-en="All Invoices" data-lang-ta="அனைத்து பில்கள்">All Invoices</button>
+        <button onclick="switchTab('pendingDues')" id="nav-pendingDues" class="px-3 py-1.5 rounded-lg text-rose-700 hover:text-rose-900 bg-rose-50/90 font-bold transition flex items-center gap-1">
+          <span>⏳</span>
+          <span data-lang-en="Pending Dues" data-lang-ta="பழைய பாக்கி / நிலுவை">Pending Dues</span>
         </button>
-        <button onclick="switchTab('clients')" id="nav-clients" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-lang-en="Clients / Publishers" data-lang-ta="பதிப்பகங்கள்">Clients / Publishers</button>
-        <button onclick="switchTab('settings')" id="nav-settings" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-lang-en="My Profile" data-lang-ta="சுயவிவரம்">My Profile</button>
+        <button onclick="switchTab('incomeLedger')" id="nav-incomeLedger" class="px-3 py-1.5 rounded-lg text-emerald-700 hover:text-emerald-900 bg-emerald-50/80 font-bold transition flex items-center gap-1">
+          <span>💰</span>
+          <span data-lang-en="Payments / Income" data-lang-ta="வரவு / வருமானம்">Payments / Income</span>
+        </button>
+        <button onclick="switchTab('clients')" id="nav-clients" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-lang-en="Clients" data-lang-ta="பதிப்பகங்கள்">Clients</button>
+        <button onclick="switchTab('settings')" id="nav-settings" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-lang-en="Profile" data-lang-ta="சுயவிவரம்">Profile</button>
       </nav>
 
       <!-- Right Controls: Language & Logout -->
@@ -133,7 +137,7 @@
         <!-- Backup to Google Drive / JSON button -->
         <button onclick="exportDataBackup()" title="Download Backup for Google Drive" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1 shadow-sm transition">
           <span>💾</span>
-          <span class="hidden sm:inline" data-lang-en="Drive Backup" data-lang-ta="டிரைவ் பேக்கப்">Drive Backup</span>
+          <span class="hidden sm:inline" data-lang-en="Backup" data-lang-ta="பேக்கப்">Backup</span>
         </button>
 
         <!-- Language Switcher -->
@@ -155,14 +159,15 @@
       </div>
     </div>
 
-    <!-- Mobile Nav Bar -->
-    <div class="md:hidden flex items-center justify-around border-t border-slate-200 bg-slate-50/90 px-2 py-1 text-xs">
-      <button onclick="switchTab('dashboard')" class="p-2 font-medium text-slate-600" data-lang-en="Dashboard" data-lang-ta="டாஷ்போர்டு">Dashboard</button>
-      <button onclick="switchTab('createBill')" class="p-2 font-medium text-slate-600" data-lang-en="Create" data-lang-ta="உருவாக்கு">Create</button>
-      <button onclick="switchTab('allBills')" class="p-2 font-medium text-slate-600" data-lang-en="Invoices" data-lang-ta="பில்கள்">Invoices</button>
-      <button onclick="switchTab('incomeLedger')" class="p-2 font-bold text-emerald-700" data-lang-en="Payments" data-lang-ta="வரவு">Payments</button>
-      <button onclick="switchTab('clients')" class="p-2 font-medium text-slate-600" data-lang-en="Clients" data-lang-ta="வாடிக்கையாளர்">Clients</button>
-      <button onclick="switchTab('settings')" class="p-2 font-medium text-slate-600" data-lang-en="Profile" data-lang-ta="சுயவிவரம்">Profile</button>
+    <!-- Mobile / Tablet Nav Bar -->
+    <div class="lg:hidden flex items-center justify-around border-t border-slate-200 bg-slate-50/90 px-1 py-1 text-[11px] overflow-x-auto">
+      <button onclick="switchTab('dashboard')" class="p-2 font-medium text-slate-600 whitespace-nowrap" data-lang-en="Dashboard" data-lang-ta="டாஷ்போர்டு">Dashboard</button>
+      <button onclick="switchTab('createBill')" class="p-2 font-medium text-slate-600 whitespace-nowrap" data-lang-en="Create" data-lang-ta="உருவாக்கு">Create</button>
+      <button onclick="switchTab('allBills')" class="p-2 font-medium text-slate-600 whitespace-nowrap" data-lang-en="Invoices" data-lang-ta="பில்கள்">Invoices</button>
+      <button onclick="switchTab('pendingDues')" class="p-2 font-bold text-rose-700 whitespace-nowrap" data-lang-en="Pending Dues" data-lang-ta="நிலுவை">Pending Dues</button>
+      <button onclick="switchTab('incomeLedger')" class="p-2 font-bold text-emerald-700 whitespace-nowrap" data-lang-en="Payments" data-lang-ta="வரவு">Payments</button>
+      <button onclick="switchTab('clients')" class="p-2 font-medium text-slate-600 whitespace-nowrap" data-lang-en="Clients" data-lang-ta="பதிப்பகம்">Clients</button>
+      <button onclick="switchTab('settings')" class="p-2 font-medium text-slate-600 whitespace-nowrap" data-lang-en="Profile" data-lang-ta="சுயவிவரம்">Profile</button>
     </div>
   </header>
 
@@ -176,7 +181,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
         <div>
           <h2 class="text-xl font-bold text-slate-800" data-lang-en="Financial Overview" data-lang-ta="நிதி விவரக் கண்ணோட்டம்">Financial Overview</h2>
-          <p class="text-xs text-slate-500" data-lang-en="Real-time revenue and credit tracking" data-lang-ta="வருமானம் மற்றும் நிலுவைத் தொகை கண்காணிப்பு">Real-time revenue and credit tracking</p>
+          <p class="text-xs text-slate-500" data-lang-en="Real-time revenue, old balances, and credit tracking" data-lang-ta="வருமானம், பழைய பாக்கி மற்றும் நிலுவைத் தொகை கண்காணிப்பு">Real-time revenue, old balances, and credit tracking</p>
         </div>
 
         <!-- Period Toggles -->
@@ -195,7 +200,7 @@
         <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
           <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider" data-lang-en="Total Invoiced" data-lang-ta="மொத்த பில் தொகை">Total Invoiced</span>
           <p id="statTotalInvoiced" class="text-2xl font-extrabold text-slate-800 mt-2">₹0.00</p>
-          <p class="text-[11px] text-slate-400 mt-1" data-lang-en="All services rendered" data-lang-ta="மொத்த பணிகள்">All services rendered</p>
+          <p class="text-[11px] text-slate-400 mt-1" data-lang-en="Billed services in period" data-lang-ta="மொத்த பணிகள்">Billed services in period</p>
         </div>
 
         <!-- Received Income -->
@@ -205,17 +210,17 @@
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           </span>
           <p id="statTotalReceived" class="text-2xl font-extrabold text-emerald-700 mt-2">₹0.00</p>
-          <p class="text-[11px] text-emerald-600 mt-1" data-lang-en="Cash / UPI / Bank in hand" data-lang-ta="வங்கி / ரொக்க வரவு">Cash / UPI / Bank in hand</p>
+          <p class="text-[11px] text-emerald-600 mt-1" data-lang-en="Advances + Bulk dues collected" data-lang-ta="முன்பணம் + மொத்த வரவு">Advances + Bulk dues collected</p>
         </div>
 
         <!-- Pending / Credit -->
-        <div class="bg-rose-50/60 p-5 rounded-2xl shadow-sm border border-rose-200">
+        <div class="bg-rose-50/60 p-5 rounded-2xl shadow-sm border border-rose-200 cursor-pointer hover:border-rose-400 transition" onclick="switchTab('pendingDues')" title="Click to manage pending dues">
           <span class="text-xs font-semibold text-rose-700 uppercase tracking-wider flex items-center justify-between">
-            <span data-lang-en="Credit / Pending" data-lang-ta="வரவேண்டிய நிலுவைத் தொகை">Credit / Pending</span>
+            <span data-lang-en="Total Pending / Credit" data-lang-ta="மொத்த நிலுவைத் தொகை">Total Pending / Credit</span>
             <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
           </span>
           <p id="statTotalPending" class="text-2xl font-extrabold text-rose-700 mt-2">₹0.00</p>
-          <p class="text-[11px] text-rose-600 mt-1" data-lang-en="Yet to be received from clients" data-lang-ta="பதிப்பகங்கள் தரவேண்டியது">Yet to be received from clients</p>
+          <p class="text-[11px] text-rose-600 mt-1" data-lang-en="Includes old + current balances →" data-lang-ta="பழைய பாக்கி + நடப்பு நிலுவை →">Includes old + current balances →</p>
         </div>
 
         <!-- Total Invoices count -->
@@ -226,7 +231,7 @@
         </div>
       </div>
 
-      <!-- 2 BIG ROUND CHARTS (As requested) -->
+      <!-- 2 BIG ROUND CHARTS -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         
         <!-- Chart 1: Credit / Pending Amount Chart -->
@@ -234,9 +239,9 @@
           <div class="w-full flex items-center justify-between mb-4">
             <div>
               <h3 class="text-base font-bold text-slate-800" data-lang-en="Clients Pending Amount (Credit)" data-lang-ta="வாடிக்கையாளர் நிலுவைத் தொகை (Credit)">Clients Pending Amount (Credit)</h3>
-              <p class="text-xs text-rose-600 font-medium" data-lang-en="Uncollected dues from publishers" data-lang-ta="இன்னும் பெறப்படாத தொகைகள்">Uncollected dues from publishers</p>
+              <p class="text-xs text-rose-600 font-medium" data-lang-en="Old opening dues + unpaid bills" data-lang-ta="பழைய பாக்கி + செலுத்தப்படாத பில்கள்">Old opening dues + unpaid bills</p>
             </div>
-            <span class="p-2 rounded-xl bg-rose-50 text-rose-600 text-sm font-bold">⏳ Pending</span>
+            <button onclick="openAddOldPendingModal()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">+ Add Old Due</button>
           </div>
 
           <div class="w-full max-w-[280px] h-[280px] relative flex items-center justify-center my-2">
@@ -254,9 +259,9 @@
           <div class="w-full flex items-center justify-between mb-4">
             <div>
               <h3 class="text-base font-bold text-slate-800" data-lang-en="Income Received (Collections)" data-lang-ta="பெறப்பட்ட வருமான விவரம்">Income Received (Collections)</h3>
-              <p class="text-xs text-emerald-600 font-medium" data-lang-en="Received funds by services" data-lang-ta="பணிகள் வாரியாக பெறப்பட்ட தொகை">Received funds by services</p>
+              <p class="text-xs text-emerald-600 font-medium" data-lang-en="Received funds by services & dues" data-lang-ta="பணிகள் & பாக்கி வசூல்">Received funds by services & dues</p>
             </div>
-            <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600 text-sm font-bold">💰 Received</span>
+            <button onclick="openReceivePaymentModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition">+ Collect Bulk</button>
           </div>
 
           <div class="w-full max-w-[280px] h-[280px] relative flex items-center justify-center my-2">
@@ -620,7 +625,7 @@
             
             <div class="mt-3 p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-800 flex items-start gap-2">
               <span class="text-base">💡</span>
-              <span data-lang-en="Saving will update the Client Directory and refresh the live dashboard charts immediately." data-lang-ta="சேமித்தவுடன் வாடிக்கையாளர் விபரம் மற்றும் டாஷ்போர்டு வரைபடங்கள் உடனுக்குடன் புதுப்பிக்கப்படும்.">Saving will update the Client Directory and refresh the live dashboard charts immediately.</span>
+              <span data-lang-en="If publisher pays partial or zero now, the remaining balance automatically goes into their Pending Dues ledger." data-lang-ta="பதிப்பகம் முழுத் தொகை செலுத்தாவிட்டால், மீதித் தொகை தானாகவே நிலுவைப் பதிவேட்டில் சேரும்.">If publisher pays partial or zero now, the remaining balance automatically goes into their Pending Dues ledger.</span>
             </div>
           </div>
 
@@ -653,7 +658,7 @@
       </form>
     </section>
 
-    <!-- ================= TAB 3: ALL INVOICES (CRED OPERATIONS) ================= -->
+    <!-- ================= TAB 3: ALL INVOICES (CRUD OPERATIONS) ================= -->
     <section id="tab-allBills" class="hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -697,6 +702,108 @@
       </div>
     </section>
 
+    <!-- ================= TAB: PENDING DUES & PRE-SOFTWARE BALANCES ================= -->
+    <section id="tab-pendingDues" class="hidden space-y-6">
+      
+      <!-- Header Banner -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-rose-50 via-amber-50/70 to-orange-50 p-5 rounded-2xl border border-rose-200">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">⏳</span>
+            <h2 class="text-xl font-bold text-rose-950" data-lang-en="Pending Payments & Old Balances" data-lang-ta="பழைய பாக்கி & நிலுவைத் தொகை பதிவேடு">Pending Payments & Old Balances</h2>
+          </div>
+          <p class="text-xs text-rose-800 mt-1 max-w-2xl" data-lang-en="Track unpaid balances from previous designing work (even from before creating this app), add new pending amounts for partial payers, and settle bulk payments anytime." data-lang-ta="மென்பொருள் உருவாக்குவதற்கு முன்பிருந்த பழைய பாக்கி, பாதித் தொகை மட்டும் செலுத்திய பதிப்பகங்களின் நிலுவை மற்றும் மொத்த வரவுகளை இங்கே நிர்வகிக்கலாம்.">Track unpaid balances from previous designing work (even from before creating this app), add new pending amounts for partial payers, and settle bulk payments anytime.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <button onclick="openAddOldPendingModal()" class="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-md shadow-rose-200 flex items-center gap-1.5 transition">
+            <span class="text-base">+</span>
+            <span data-lang-en="Add Old / Pending Due" data-lang-ta="பழைய பாக்கி சேர்க்க">Add Old / Pending Due</span>
+          </button>
+          <button onclick="openReceivePaymentModal()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-200 flex items-center gap-1.5 transition">
+            <span>💰</span>
+            <span data-lang-en="Collect Bulk Payment" data-lang-ta="மொத்த வரவு பதிவு">Collect Bulk Payment</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider" data-lang-en="Pre-Software / Old Opening Dues" data-lang-ta="பழைய ஆரம்ப நிலுவை (Opening Dues)">Pre-Software / Old Opening Dues</span>
+          <p id="statOpeningDuesTotal" class="text-xl font-extrabold text-amber-700 mt-1">₹0.00</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider" data-lang-en="Total Billed Work (Software)" data-lang-ta="பில் செய்யப்பட்ட மொத்தத் தொகை">Total Billed Work (Software)</span>
+          <p id="statSoftwareBilledTotal" class="text-xl font-extrabold text-indigo-700 mt-1">₹0.00</p>
+        </div>
+        <div class="bg-rose-50/70 p-4 rounded-xl border border-rose-200 shadow-sm">
+          <span class="text-xs font-semibold text-rose-700 uppercase tracking-wider" data-lang-en="Net Pending Balance to Collect" data-lang-ta="மொத்த வரவேண்டிய நிகர பாக்கி">Net Pending Balance to Collect</span>
+          <p id="statNetPendingTotal" class="text-xl font-extrabold text-rose-700 mt-1">₹0.00</p>
+        </div>
+      </div>
+
+      <!-- Table 1: Publisher-wise Net Outstanding Summary -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+          <div>
+            <h3 class="font-bold text-slate-800 text-sm" data-lang-en="Publisher-Wise Pending Account Summary" data-lang-ta="பதிப்பகம் வாரியான மொத்த நிலுவைக் கணக்கு">Publisher-Wise Pending Account Summary</h3>
+            <p class="text-[11px] text-slate-400" data-lang-en="Combines Old Opening Dues + Unpaid Invoices − All Received Payments" data-lang-ta="பழைய பாக்கி + புதிய பில்கள் − பெறப்பட்ட மொத்த பணம்">Combines Old Opening Dues + Unpaid Invoices − All Received Payments</p>
+          </div>
+          <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+            <input type="checkbox" id="onlyShowPendingPublishersChk" checked onchange="renderPendingDuesTab()" class="rounded text-rose-600 focus:ring-rose-500">
+            <span data-lang-en="Show Only Publishers With Balance > ₹0" data-lang-ta="பாக்கி உள்ளவர்களை மட்டும் காட்டு">Show Only Publishers With Balance > ₹0</span>
+          </label>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-600">
+            <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4" data-lang-en="Publisher / Client" data-lang-ta="பதிப்பகம் / வாடிக்கையாளர்">Publisher / Client</th>
+                <th class="py-3 px-4 text-right" data-lang-en="Old / Opening Due (₹)" data-lang-ta="பழைய பாக்கி (₹)">Old / Opening Due (₹)</th>
+                <th class="py-3 px-4 text-right" data-lang-en="New Billed (₹)" data-lang-ta="புதிய பில் தொகை (₹)">New Billed (₹)</th>
+                <th class="py-3 px-4 text-right" data-lang-en="Total Paid (₹)" data-lang-ta="மொத்த வரவு (₹)">Total Paid (₹)</th>
+                <th class="py-3 px-4 text-right" data-lang-en="Net Balance Due (₹)" data-lang-ta="நிகர நிலுவை (₹)">Net Balance Due (₹)</th>
+                <th class="py-3 px-4 text-center" data-lang-en="Quick Actions" data-lang-ta="விரைவுச் செயல்">Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody id="publisherPendingSummaryTbody" class="divide-y divide-slate-100">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2: Individual Old / Opening Pending Entries Log -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-slate-800 text-sm" data-lang-en="Pre-Software & Manual Pending Entries Log" data-lang-ta="பழைய பாக்கி & நேரடி நிலுவைப் பதிவுகள்">Pre-Software & Manual Pending Entries Log</h3>
+            <p class="text-[11px] text-slate-400" data-lang-en="Individual entries of prior work dues added manually" data-lang-ta="முந்தைய வடிவமைப்புப் பணிகளுக்காக சேர்க்கப்பட்ட நிலுவைப் பதிவுகள்">Individual entries of prior work dues added manually</p>
+          </div>
+          <button onclick="openAddOldPendingModal()" class="text-xs font-bold text-rose-600 hover:text-rose-800">+ Add Entry</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-600">
+            <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4" data-lang-en="Date / Period" data-lang-ta="தேதி / காலம்">Date / Period</th>
+                <th class="py-3 px-4" data-lang-en="Publisher / Client" data-lang-ta="பதிப்பகம் / வாடிக்கையாளர்">Publisher / Client</th>
+                <th class="py-3 px-4" data-lang-en="Previous Work Description" data-lang-ta="முந்தைய பணி விவரம்">Previous Work Description</th>
+                <th class="py-3 px-4 text-right" data-lang-en="Pending Amount (₹)" data-lang-ta="நிலுவைத் தொகை (₹)">Pending Amount (₹)</th>
+                <th class="py-3 px-4 text-center" data-lang-en="Action" data-lang-ta="நீக்கு">Action</th>
+              </tr>
+            </thead>
+            <tbody id="openingDuesLogTbody" class="divide-y divide-slate-100">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
     <!-- ================= TAB: INCOME LEDGER & LATE PAYMENTS ================= -->
     <section id="tab-incomeLedger" class="hidden space-y-6">
       
@@ -705,9 +812,9 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="text-2xl">💰</span>
-            <h2 class="text-xl font-bold text-emerald-950" data-lang-en="Late Payment & Income Ledger" data-lang-ta="தாமத வரவு மற்றும் வருமானப் பதிவேடு">Late Payment & Income Ledger</h2>
+            <h2 class="text-xl font-bold text-emerald-950" data-lang-en="Late Payment & Bulk Income Ledger" data-lang-ta="தாமத வரவு மற்றும் மொத்த வருமானப் பதிவேடு">Late Payment & Bulk Income Ledger</h2>
           </div>
-          <p class="text-xs text-emerald-800 mt-1" data-lang-en="Record money received on later dates from publishers without modifying original invoices. Tracks exact receipt dates & reduces client dues automatically." data-lang-ta="பில் தயாரித்த பின் பிற தேதிகளில் பதிப்பகம் தரும் பாக்கிப் பணத்தை தனித் தேதியுடன் பதிவு செய்யுமிடம்.">Record money received on later dates from publishers without modifying original invoices. Tracks exact receipt dates & reduces client dues automatically.</p>
+          <p class="text-xs text-emerald-800 mt-1" data-lang-en="Record bulk or partial money received from publishers for previous designing work or pending accounts. Automatically deducts from their total pending dues." data-lang-ta="பழைய வடிவமைப்புப் பணிகள் அல்லது நிலுவைக் கணக்கிற்காக பதிப்பகங்கள் மொத்தமாகவோ பகுதியாகவோ தரும் பணத்தை இங்கே பதிவு செய்யவும்.">Record bulk or partial money received from publishers for previous designing work or pending accounts. Automatically deducts from their total pending dues.</p>
         </div>
         <button onclick="openReceivePaymentModal()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-200 flex items-center gap-2 self-start transition">
           <span class="text-base">+</span>
@@ -734,7 +841,7 @@
       <!-- Ledger Table -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <h3 class="font-bold text-slate-800 text-sm" data-lang-en="Date-wise Income & Credit Collection History" data-lang-ta="தேதிவாரியான வருமான வரவு வரலாறு">Date-wise Income & Credit Collection History</h3>
+          <h3 class="font-bold text-slate-800 text-sm" data-lang-en="Date-wise Income & Bulk Collection History" data-lang-ta="தேதிவாரியான வருமான வரவு வரலாறு">Date-wise Income & Bulk Collection History</h3>
           <div class="flex items-center gap-2 w-full sm:w-auto">
             <select id="ledgerClientFilter" onchange="renderIncomeLedger()" class="px-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 text-slate-700">
               <option value="all">All Publishers / Clients (அனைத்து பதிப்பகங்கள்)</option>
@@ -748,7 +855,7 @@
               <tr>
                 <th class="py-3 px-4" data-lang-en="Payment Date" data-lang-ta="பணம் வந்த தேதி">Payment Date</th>
                 <th class="py-3 px-4" data-lang-en="Publisher / Client" data-lang-ta="பதிப்பகம் / வாடிக்கையாளர்">Publisher / Client</th>
-                <th class="py-3 px-4" data-lang-en="Linked Bill #" data-lang-ta="தொடர்புடைய பில்">Linked Bill #</th>
+                <th class="py-3 px-4" data-lang-en="Applied To" data-lang-ta="கணக்கு விவரம்">Applied To</th>
                 <th class="py-3 px-4" data-lang-en="Payment Mode" data-lang-ta="வகை / வழி">Payment Mode</th>
                 <th class="py-3 px-4" data-lang-en="Notes / Transaction ID" data-lang-ta="குறிப்பு / UTR">Notes / Transaction ID</th>
                 <th class="py-3 px-4 text-right" data-lang-en="Amount Received (₹)" data-lang-ta="வரவுத் தொகை (₹)">Amount Received (₹)</th>
@@ -828,6 +935,55 @@
     </section>
 
   </main>
+
+  <!-- ================= ADD OLD / OPENING PENDING BALANCE MODAL ================= -->
+  <div id="addOldPendingModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">⏳</span>
+          <h3 class="font-bold text-slate-800 text-base" data-lang-en="Add Pending / Old Balance Due" data-lang-ta="பழைய பாக்கி / நிலுவைத் தொகை சேர்க்க">Add Pending / Old Balance Due</h3>
+        </div>
+        <button type="button" onclick="closeAddOldPendingModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <form id="addOldPendingForm" onsubmit="handleSaveOldPending(event)" class="space-y-4 text-xs font-semibold text-slate-600">
+        
+        <!-- Publisher Name (with datalist / quick-select for existing or new publisher) -->
+        <div>
+          <label class="block mb-1 uppercase" data-lang-en="Publisher / Client Name *" data-lang-ta="பதிப்பகம் / வாடிக்கையாளர் பெயர் *">Publisher / Client Name *</label>
+          <input type="text" id="oldDueClientName" list="existingClientsDatalist" required placeholder="Select or type publisher name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-normal text-slate-800 bg-slate-50 focus:ring-2 focus:ring-rose-500 tamil-text">
+          <datalist id="existingClientsDatalist"></datalist>
+          <p class="text-[11px] text-slate-400 font-normal mt-1" data-lang-en="Choose an existing publisher or enter a new name (will be saved automatically)." data-lang-ta="ஏற்கனவே உள்ள பதிப்பகத்தைத் தேர்ந்தெடுக்கவும் அல்லது புதிய பெயரை உள்ளிடவும்.">Choose an existing publisher or enter a new name (will be saved automatically).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block mb-1 uppercase" data-lang-en="Date / Work Period *" data-lang-ta="தேதி / பணி காலம் *">Date / Work Period *</label>
+            <input type="date" id="oldDueDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-normal text-slate-800 bg-slate-50 focus:ring-2 focus:ring-rose-500">
+          </div>
+          <div>
+            <label class="block mb-1 uppercase text-rose-700" data-lang-en="Pending Amount (₹) *" data-lang-ta="நிலுவைத் தொகை (₹) *">Pending Amount (₹) *</label>
+            <input type="number" step="any" min="1" id="oldDueAmount" required placeholder="e.g. 5000" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-300 text-sm font-bold text-rose-700 bg-white focus:ring-2 focus:ring-rose-500 font-mono">
+          </div>
+        </div>
+
+        <div>
+          <label class="block mb-1 uppercase" data-lang-en="Previous Designing Work Details *" data-lang-ta="முந்தைய வடிவமைப்புப் பணி விவரம் *">Previous Designing Work Details *</label>
+          <textarea id="oldDueDescription" rows="2" required placeholder="e.g. Old balance before software setup (3 books layout & cover unpaid balance)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-normal text-slate-800 bg-slate-50 focus:ring-2 focus:ring-rose-500 tamil-text"></textarea>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 font-normal">
+          💡 <span data-lang-en="This amount will be added directly to the publisher's total pending balance. When they pay a bulk amount later, it will automatically settle against this balance." data-lang-ta="இந்தத் தொகை பதிப்பகத்தின் மொத்த நிலுவைக் கணக்கில் சேரும். பிற்காலத்தில் அவர்கள் மொத்தப் பணம் செலுத்தும்போது இதில் கழிக்கப்படும்.">This amount will be added directly to the publisher's total pending balance. When they pay a bulk amount later, it will automatically settle against this balance.</span>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeAddOldPendingModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50" data-lang-en="Cancel" data-lang-ta="ரத்து">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-md shadow-rose-200 transition" data-lang-en="Save Pending Due" data-lang-ta="நிலுவையைச் சேமி">Save Pending Due</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- ================= INVOICE PREVIEW & PDF MODAL ================= -->
   <div id="invoicePreviewModal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden overflow-y-auto p-4 sm:p-6 lg:p-8 flex justify-center items-start">
@@ -1001,13 +1157,13 @@
     </div>
   </div>
 
-  <!-- ================= RECORD LATE PAYMENT MODAL ================= -->
+  <!-- ================= RECORD LATE / BULK PAYMENT MODAL ================= -->
   <div id="receivePaymentModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div class="flex items-center gap-2">
           <span class="text-2xl">💵</span>
-          <h3 class="font-bold text-slate-800 text-base" data-lang-en="Record Late Payment Received" data-lang-ta="தாமதமான பாக்கிப் பணத்தை வரவு வைக்க">Record Late Payment Received</h3>
+          <h3 class="font-bold text-slate-800 text-base" data-lang-en="Record Payment / Bulk Settlement" data-lang-ta="தாமதமான அல்லது மொத்தப் பண வரவைப் பதிவு செய்க">Record Payment / Bulk Settlement</h3>
         </div>
         <button onclick="closeReceivePaymentModal()" class="text-slate-400 hover:text-slate-600">✕</button>
       </div>
@@ -1023,16 +1179,19 @@
         </div>
 
         <!-- Client pending summary badge -->
-        <div id="payModalClientSummary" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex justify-between items-center text-xs">
-          <span>Total Outstanding Due:</span>
-          <span id="payModalClientDueBadge" class="font-bold text-rose-600 font-mono text-sm">₹0.00</span>
+        <div id="payModalClientSummary" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 space-y-1 text-xs">
+          <div class="flex justify-between items-center">
+            <span class="font-semibold">Total Net Pending Due (Old + New):</span>
+            <span id="payModalClientDueBadge" class="font-extrabold text-rose-700 font-mono text-sm">₹0.00</span>
+          </div>
+          <p id="payModalClientBreakdown" class="text-[11px] text-rose-700 font-normal"></p>
         </div>
 
-        <!-- 2. Target Bill or General Credit Clearance -->
+        <!-- 2. Target Bill or General Bulk Credit Clearance -->
         <div>
-          <label class="block mb-1 uppercase" data-lang-en="Apply to Specific Invoice or General Credit" data-lang-ta="குறிப்பிட்ட பில் அல்லது பொதுக் கணக்கில் வரவு">Apply to Bill / General Credit</label>
+          <label class="block mb-1 uppercase" data-lang-en="Apply Payment Towards" data-lang-ta="எந்தக் கணக்கில் வரவு வைக்க வேண்டும்">Apply Payment Towards</label>
           <select id="payModalBillSelect" onchange="onPaymentBillChanged(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-normal text-slate-800 bg-slate-50 focus:ring-2 focus:ring-emerald-500">
-            <option value="general">General Account Credit Balance (பொது நிலுவை வரவு)</option>
+            <option value="general">Bulk / General Account Pending Balance (பொது நிலுவை & பழைய பாக்கி வரவு)</option>
           </select>
         </div>
 
@@ -1044,7 +1203,7 @@
           </div>
           <div>
             <label class="block mb-1 uppercase text-emerald-700" data-lang-en="Amount Received (₹) *" data-lang-ta="பெற்ற தொகை (₹) *">Amount Received (₹) *</label>
-            <input type="number" step="any" min="1" id="payModalAmount" required placeholder="e.g. 2500" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 text-sm font-bold text-emerald-700 bg-white focus:ring-2 focus:ring-emerald-500 font-mono">
+            <input type="number" step="any" min="1" id="payModalAmount" required placeholder="e.g. 5000" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 text-sm font-bold text-emerald-700 bg-white focus:ring-2 focus:ring-emerald-500 font-mono">
           </div>
         </div>
 
@@ -1062,19 +1221,19 @@
           </div>
           <div>
             <label class="block mb-1 uppercase" data-lang-en="Ref / UTR / Transaction No" data-lang-ta="பரிவர்த்தனை எண் / UTR">Ref / UTR / Note</label>
-            <input type="text" id="payModalRef" placeholder="e.g. UPI Ref 3241289 / Cash" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-normal text-slate-800 bg-slate-50 focus:ring-2 focus:ring-emerald-500">
+            <input type="text" id="payModalRef" placeholder="e.g. UPI Ref 3241289 / Bulk Cash" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-normal text-slate-800 bg-slate-50 focus:ring-2 focus:ring-emerald-500">
           </div>
         </div>
 
         <!-- 5. Remarks -->
         <div>
           <label class="block mb-1 uppercase" data-lang-en="Notes / Remarks" data-lang-ta="குறிப்புகள்">Notes / Remarks</label>
-          <input type="text" id="payModalNotes" placeholder="e.g. Late installment for Book Layout & Cover" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-normal text-slate-800 bg-slate-50 focus:ring-2 focus:ring-emerald-500">
+          <input type="text" id="payModalNotes" placeholder="e.g. Bulk settlement for previous books layout & cover" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-normal text-slate-800 bg-slate-50 focus:ring-2 focus:ring-emerald-500">
         </div>
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" onclick="closeReceivePaymentModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50" data-lang-en="Cancel" data-lang-ta="ரத்து">Cancel</button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md shadow-emerald-200 transition" data-lang-en="Record & Update Ledger" data-lang-ta="பதிவேட்டில் சேமிக்க">Record & Update Ledger</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md shadow-emerald-200 transition" data-lang-en="Record & Deduct Due" data-lang-ta="பதிவேட்டில் சேமிக்க">Record & Deduct Due</button>
         </div>
       </form>
     </div>
@@ -1114,7 +1273,7 @@
             <span id="recClient" class="font-bold text-slate-800 tamil-text">பாரதி பதிப்பகம்</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-500">Linked Invoice:</span>
+            <span class="text-slate-500">Applied Towards:</span>
             <span id="recBill" class="font-mono font-semibold text-indigo-600">SK-2026-001</span>
           </div>
           <div class="flex justify-between">
@@ -1181,24 +1340,18 @@
     import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     /* ================= FIREBASE CLOUD CONFIGURATION ================= */
-
-  
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  
-  apiKey: "AIzaSyDiprmT7-DtuEr1MGZdup13P-TFXlB7qP8",
-  authDomain: "designer-billing-studio.firebaseapp.com",
-  projectId: "designer-billing-studio",
-  storageBucket: "designer-billing-studio.firebasestorage.app",
-  messagingSenderId: "230965495385",
-  appId: "1:230965495385:web:cf653c581ff69347275348",
-  measurementId: "G-YDBT90BP81"
-};
+    const firebaseConfig = {
+      apiKey: "AIzaSyDiprmT7-DtuEr1MGZdup13P-TFXlB7qP8",
+      authDomain: "designer-billing-studio.firebaseapp.com",
+      projectId: "designer-billing-studio",
+      storageBucket: "designer-billing-studio.firebasestorage.app",
+      messagingSenderId: "230965495385",
+      appId: "1:230965495385:web:cf653c581ff69347275348",
+      measurementId: "G-YDBT90BP81"
+    };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    // Multi-tab offline persistence enabled
     const db = initializeFirestore(app, {
       localCache: persistentLocalCache({
         tabManager: persistentMultipleTabManager()
@@ -1209,9 +1362,8 @@ const firebaseConfig = {
     let isCloudReady = false;
     let unsubscribeListeners = [];
 
- /* ================= DEFAULT SEED DATA & STATE ================= */
+    /* ================= DEFAULT SEED DATA & STATE ================= */
     const DEFAULT_PROFILE = {
-     
       name: "Santhosh Kolanji (Designer)",
       phone: "9566266036",
       email: "santhosh1795@gmail.com",
@@ -1271,6 +1423,7 @@ const firebaseConfig = {
     let clients = JSON.parse(localStorage.getItem('sk_clients')) || DEFAULT_CLIENTS;
     let invoices = JSON.parse(localStorage.getItem('sk_invoices')) || DEFAULT_INVOICES;
     let profile = JSON.parse(localStorage.getItem('sk_profile')) || DEFAULT_PROFILE;
+    let openingDues = JSON.parse(localStorage.getItem('sk_opening_dues')) || [];
     let paymentLedger = JSON.parse(localStorage.getItem('sk_payment_ledger')) || [
       {
         id: "PAY-1",
@@ -1294,7 +1447,6 @@ const firebaseConfig = {
     function initCloudSync() {
       if (!auth || !db || !currentUser) return;
       try {
-        // Clear previous listeners if any
         unsubscribeListeners.forEach(unsub => { try { unsub(); } catch(_) {} });
         unsubscribeListeners = [];
 
@@ -1302,10 +1454,10 @@ const firebaseConfig = {
         const syncBadge = document.getElementById('cloudSyncStatus');
         if (syncBadge) syncBadge.classList.remove('hidden');
 
-        // Path matches locked-down Firestore Rules
         const invColRef = collection(db, 'artifacts', appId, 'public', 'data', 'invoices');
         const cliColRef = collection(db, 'artifacts', appId, 'public', 'data', 'clients');
         const payColRef = collection(db, 'artifacts', appId, 'public', 'data', 'payments');
+        const oldDueColRef = collection(db, 'artifacts', appId, 'public', 'data', 'opening_dues');
         const profDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'profile', 'designer');
 
         // Real-time listener for Invoices
@@ -1318,6 +1470,7 @@ const firebaseConfig = {
             localStorage.setItem('sk_invoices', JSON.stringify(invoices));
             renderDashboard();
             renderInvoicesList();
+            renderPendingDuesTab();
           }
         }, (err) => console.warn('Invoices sync notice:', err));
         unsubscribeListeners.push(unsubInvs);
@@ -1330,6 +1483,7 @@ const firebaseConfig = {
             clients = cloudClients;
             localStorage.setItem('sk_clients', JSON.stringify(clients));
             renderClientsGrid();
+            renderPendingDuesTab();
           }
         }, (err) => console.warn('Clients sync notice:', err));
         unsubscribeListeners.push(unsubClients);
@@ -1344,9 +1498,25 @@ const firebaseConfig = {
             localStorage.setItem('sk_payment_ledger', JSON.stringify(paymentLedger));
             renderIncomeLedger();
             renderDashboard();
+            renderPendingDuesTab();
           }
         }, (err) => console.warn('Payments sync notice:', err));
         unsubscribeListeners.push(unsubPays);
+
+        // Real-time listener for Opening / Old Pending Dues
+        const unsubOldDues = onSnapshot(oldDueColRef, (snapshot) => {
+          const cloudOldDues = [];
+          snapshot.forEach(d => cloudOldDues.push(d.data()));
+          if (cloudOldDues.length > 0 || localStorage.getItem('sk_cloud_seeded') === 'true') {
+            cloudOldDues.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+            openingDues = cloudOldDues;
+            localStorage.setItem('sk_opening_dues', JSON.stringify(openingDues));
+            renderPendingDuesTab();
+            renderDashboard();
+            renderClientsGrid();
+          }
+        }, (err) => console.warn('Opening dues sync notice:', err));
+        unsubscribeListeners.push(unsubOldDues);
 
         // Real-time listener for Profile
         const unsubProf = onSnapshot(profDocRef, (snap) => {
@@ -1391,6 +1561,7 @@ const firebaseConfig = {
       initBillFormDefaults();
       renderDashboard();
       renderInvoicesList();
+      renderPendingDuesTab();
       renderClientsGrid();
       renderIncomeLedger();
     });
@@ -1489,7 +1660,7 @@ const firebaseConfig = {
 
     /* ================= NAVIGATION TABS ================= */
     function switchTab(tabId) {
-      const tabs = ['dashboard', 'createBill', 'allBills', 'incomeLedger', 'clients', 'settings'];
+      const tabs = ['dashboard', 'createBill', 'allBills', 'pendingDues', 'incomeLedger', 'clients', 'settings'];
       tabs.forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         const btn = document.getElementById(`nav-${t}`);
@@ -1512,6 +1683,8 @@ const firebaseConfig = {
         renderDashboard();
       } else if (tabId === 'allBills') {
         renderInvoicesList();
+      } else if (tabId === 'pendingDues') {
+        renderPendingDuesTab();
       } else if (tabId === 'incomeLedger') {
         renderIncomeLedger();
       } else if (tabId === 'clients') {
@@ -1519,22 +1692,182 @@ const firebaseConfig = {
       }
     }
 
-    /* ================= COMPUTE EFFECTIVE PENDING BALANCES ================= */
+    /* ================= COMPUTE EFFECTIVE PENDING BALANCES (OLD + INVOICES - PAYMENTS) ================= */
     function getClientFinancialSummary(clientName) {
       const normalized = (clientName || '').toLowerCase().trim();
-      const clientInvoices = invoices.filter(i => (i.client?.name || '').toLowerCase().trim() === normalized);
       
+      // 1. Pre-software / manual opening dues
+      const openingBalance = openingDues
+        .filter(d => (d.clientName || '').toLowerCase().trim() === normalized)
+        .reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
+
+      // 2. Software invoices
+      const clientInvoices = invoices.filter(i => (i.client?.name || '').toLowerCase().trim() === normalized);
       const totalBilled = clientInvoices.reduce((sum, inv) => sum + (Number(inv.subtotal) || 0), 0);
       const initialAdvancePaid = clientInvoices.reduce((sum, inv) => sum + (Number(inv.paid) || 0), 0);
       
+      // 3. Subsequent / Bulk payments received
       const latePayments = paymentLedger
         .filter(p => (p.clientName || '').toLowerCase().trim() === normalized)
         .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
 
       const totalReceived = initialAdvancePaid + latePayments;
-      const netPending = Math.max(0, totalBilled - totalReceived);
+      const netPending = Math.max(0, (openingBalance + totalBilled) - totalReceived);
 
-      return { totalBilled, totalReceived, netPending, initialAdvancePaid, latePayments };
+      return { openingBalance, totalBilled, totalReceived, netPending, initialAdvancePaid, latePayments };
+    }
+
+    function getAllKnownClientNames() {
+      const namesSet = new Set();
+      clients.forEach(c => { if (c.name) namesSet.add(c.name.trim()); });
+      invoices.forEach(i => { if (i.client?.name) namesSet.add(i.client.name.trim()); });
+      openingDues.forEach(d => { if (d.clientName) namesSet.add(d.clientName.trim()); });
+      paymentLedger.forEach(p => { if (p.clientName) namesSet.add(p.clientName.trim()); });
+      return [...namesSet];
+    }
+
+    /* ================= PENDING DUES & OLD BALANCES TAB LOGIC ================= */
+    function openAddOldPendingModal(prefillClientName = '') {
+      document.getElementById('addOldPendingForm').reset();
+      document.getElementById('oldDueDate').value = new Date().toISOString().split('T')[0];
+      if (prefillClientName) {
+        document.getElementById('oldDueClientName').value = prefillClientName;
+      }
+
+      const datalist = document.getElementById('existingClientsDatalist');
+      datalist.innerHTML = '';
+      getAllKnownClientNames().forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        datalist.appendChild(opt);
+      });
+
+      document.getElementById('addOldPendingModal').classList.remove('hidden');
+    }
+
+    function closeAddOldPendingModal() {
+      document.getElementById('addOldPendingModal').classList.add('hidden');
+    }
+
+    async function handleSaveOldPending(e) {
+      e.preventDefault();
+      const clientName = document.getElementById('oldDueClientName').value.trim();
+      const date = document.getElementById('oldDueDate').value;
+      const amount = parseFloat(document.getElementById('oldDueAmount').value) || 0;
+      const description = document.getElementById('oldDueDescription').value.trim();
+
+      if (!clientName || amount <= 0) {
+        showToast("Please enter valid publisher name and pending amount!", "⚠️");
+        return;
+      }
+
+      // Ensure publisher exists in directory
+      await upsertClientFromBill(clientName, '', '');
+
+      const entry = {
+        id: `OLD-${Date.now()}`,
+        clientName,
+        date,
+        amount,
+        description
+      };
+
+      openingDues.unshift(entry);
+      localStorage.setItem('sk_opening_dues', JSON.stringify(openingDues));
+      await syncDocToFirestore('opening_dues', entry.id, entry);
+
+      closeAddOldPendingModal();
+      showToast(`Added ₹${amount.toLocaleString('en-IN')} pending balance for ${clientName}`, "⏳");
+
+      renderPendingDuesTab();
+      renderDashboard();
+      renderClientsGrid();
+    }
+
+    async function deleteOpeningDueEntry(id) {
+      openingDues = openingDues.filter(d => d.id !== id);
+      localStorage.setItem('sk_opening_dues', JSON.stringify(openingDues));
+      await deleteDocFromFirestore('opening_dues', id);
+      showToast("Old pending entry deleted", "🗑️");
+      renderPendingDuesTab();
+      renderDashboard();
+      renderClientsGrid();
+    }
+
+    function renderPendingDuesTab() {
+      const summaryTbody = document.getElementById('publisherPendingSummaryTbody');
+      const logTbody = document.getElementById('openingDuesLogTbody');
+      if (!summaryTbody || !logTbody) return;
+
+      const onlyShowPending = document.getElementById('onlyShowPendingPublishersChk')?.checked ?? true;
+      const allNames = getAllKnownClientNames();
+
+      let totalOpeningAll = 0;
+      let totalBilledAll = 0;
+      let totalNetPendingAll = 0;
+
+      summaryTbody.innerHTML = '';
+      let renderedCount = 0;
+
+      allNames.forEach(name => {
+        const fin = getClientFinancialSummary(name);
+        totalOpeningAll += fin.openingBalance;
+        totalBilledAll += fin.totalBilled;
+        totalNetPendingAll += fin.netPending;
+
+        if (onlyShowPending && fin.netPending <= 0) return;
+
+        renderedCount++;
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 border-b border-slate-100 transition";
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-bold text-slate-900 tamil-text">${name}</td>
+          <td class="py-3.5 px-4 text-right font-mono font-semibold text-amber-700">₹${fin.openingBalance.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+          <td class="py-3.5 px-4 text-right font-mono text-slate-700">₹${fin.totalBilled.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+          <td class="py-3.5 px-4 text-right font-mono font-semibold text-emerald-700">₹${fin.totalReceived.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+          <td class="py-3.5 px-4 text-right font-mono font-extrabold ${fin.netPending > 0 ? 'text-rose-600 text-sm' : 'text-emerald-600'}">
+            ₹${fin.netPending.toLocaleString('en-IN', {minimumFractionDigits: 2})}
+          </td>
+          <td class="py-3.5 px-4 text-center">
+            <div class="flex items-center justify-center gap-1.5">
+              <button onclick="openAddOldPendingModal('${name.replace(/'/g, "\\'")}')" title="Add more pending balance" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-[11px] font-bold transition">+ Add Due</button>
+              ${fin.netPending > 0 ? `<button onclick="openReceivePaymentModal('${name.replace(/'/g, "\\'")}')" title="Collect bulk/partial payment" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold shadow-sm transition">💰 Collect Bulk</button>` : '<span class="text-[11px] text-emerald-600 font-bold">✓ Settled</span>'}
+            </div>
+          </td>
+        `;
+        summaryTbody.appendChild(tr);
+      });
+
+      if (renderedCount === 0) {
+        summaryTbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">🎉 No pending balances found! Click "+ Add Old / Pending Due" above to log prior balances.</td></tr>`;
+      }
+
+      document.getElementById('statOpeningDuesTotal').textContent = `₹${totalOpeningAll.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      document.getElementById('statSoftwareBilledTotal').textContent = `₹${totalBilledAll.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      document.getElementById('statNetPendingTotal').textContent = `₹${totalNetPendingAll.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+
+      // Render Opening Dues Log Table
+      logTbody.innerHTML = '';
+      if (openingDues.length === 0) {
+        logTbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No manual/pre-software pending entries added yet.</td></tr>`;
+      } else {
+        openingDues.forEach(d => {
+          const tr = document.createElement('tr');
+          tr.className = "hover:bg-slate-50 border-b border-slate-100 transition";
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-medium text-slate-700 whitespace-nowrap">
+              <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-bold text-[11px]">${d.date}</span>
+            </td>
+            <td class="py-3 px-4 font-bold text-slate-900 tamil-text">${d.clientName}</td>
+            <td class="py-3 px-4 text-slate-600 tamil-text">${d.description}</td>
+            <td class="py-3 px-4 text-right font-mono font-bold text-rose-600">₹${Number(d.amount).toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+            <td class="py-3 px-4 text-center">
+              <button onclick="deleteOpeningDueEntry('${d.id}')" title="Delete Entry" class="p-1 text-slate-400 hover:text-rose-600 transition">✕</button>
+            </td>
+          `;
+          logTbody.appendChild(tr);
+        });
+      }
     }
 
     /* ================= DASHBOARD & CHARTS LOGIC ================= */
@@ -1580,7 +1913,8 @@ const firebaseConfig = {
       const pendingByClient = {};
       let totalPending = 0;
 
-      const uniqueClients = [...new Set(invoices.map(i => i.client?.name).filter(Boolean))];
+      // Include all known publishers (including those with only pre-software opening balances)
+      const uniqueClients = getAllKnownClientNames();
       uniqueClients.forEach(cName => {
         const fin = getClientFinancialSummary(cName);
         if (fin.netPending > 0) {
@@ -1597,7 +1931,7 @@ const firebaseConfig = {
         "Website": 0,
         "Kindle": 0,
         "Online Works": 0,
-        "Late Dues Recovered": ledgerPaid
+        "Bulk / Dues Recovered": ledgerPaid
       };
 
       filteredInvoices.forEach(inv => {
@@ -1724,7 +2058,7 @@ const firebaseConfig = {
           <div class="flex items-center gap-2">
             <span class="font-mono font-bold text-rose-600">₹${amt.toLocaleString('en-IN')}</span>
             <span class="text-slate-400 font-medium">(${pct}%)</span>
-            <button onclick="openReceivePaymentModal('${name.replace(/'/g, "\\'")}')" title="Receive this payment" class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold text-[10px]">Collect</button>
+            <button onclick="openReceivePaymentModal('${name.replace(/'/g, "\\'")}')" title="Collect payment" class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold text-[10px]">Collect</button>
           </div>
         `;
         legendContainer.appendChild(row);
@@ -1784,7 +2118,7 @@ const firebaseConfig = {
         "Website": "#8b5cf6",
         "Kindle": "#ea580c",
         "Online Works": "#e11d48",
-        "Late Dues Recovered": "#059669"
+        "Bulk / Dues Recovered": "#059669"
       };
 
       const chartColors = activeLabels.map(l => categoryColors[l] || '#64748b');
@@ -1871,16 +2205,16 @@ const firebaseConfig = {
       });
     }
 
-    /* ================= DEDICATED LATE PAYMENT / INCOME LEDGER ================= */
+    /* ================= DEDICATED LATE / BULK PAYMENT LEDGER ================= */
     function openReceivePaymentModal(prefillClient = null, prefillBill = null) {
       const selectClient = document.getElementById('payModalClientSelect');
       selectClient.innerHTML = '<option value="">-- Choose Publisher / பதிப்பகம் தேர்வு செய்க --</option>';
 
-      clients.forEach(c => {
+      getAllKnownClientNames().forEach(name => {
         const opt = document.createElement('option');
-        opt.value = c.name;
-        opt.textContent = c.name;
-        if (prefillClient && c.name.toLowerCase() === prefillClient.toLowerCase()) {
+        opt.value = name;
+        opt.textContent = name;
+        if (prefillClient && name.toLowerCase() === prefillClient.toLowerCase()) {
           opt.selected = true;
         }
         selectClient.appendChild(opt);
@@ -1895,7 +2229,7 @@ const firebaseConfig = {
         onPaymentClientChanged(prefillClient, prefillBill);
       } else {
         document.getElementById('payModalClientSummary').classList.add('hidden');
-        document.getElementById('payModalBillSelect').innerHTML = '<option value="general">General Account Credit Balance (பொது நிலுவை வரவு)</option>';
+        document.getElementById('payModalBillSelect').innerHTML = '<option value="general">Bulk / General Account Pending Balance (பொது நிலுவை & பழைய பாக்கி வரவு)</option>';
       }
 
       document.getElementById('receivePaymentModal').classList.remove('hidden');
@@ -1908,19 +2242,21 @@ const firebaseConfig = {
     function onPaymentClientChanged(clientName, prefillBill = null) {
       const summaryBox = document.getElementById('payModalClientSummary');
       const dueBadge = document.getElementById('payModalClientDueBadge');
+      const breakdownEl = document.getElementById('payModalClientBreakdown');
       const billSelect = document.getElementById('payModalBillSelect');
 
       if (!clientName) {
         summaryBox.classList.add('hidden');
-        billSelect.innerHTML = '<option value="general">General Account Credit Balance (பொது நிலுவை வரவு)</option>';
+        billSelect.innerHTML = '<option value="general">Bulk / General Account Pending Balance (பொது நிலுவை & பழைய பாக்கி வரவு)</option>';
         return;
       }
 
       const fin = getClientFinancialSummary(clientName);
       dueBadge.textContent = `₹${fin.netPending.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      breakdownEl.textContent = `Old Opening Due: ₹${fin.openingBalance.toLocaleString('en-IN')} + Billed: ₹${fin.totalBilled.toLocaleString('en-IN')} − Paid: ₹${fin.totalReceived.toLocaleString('en-IN')}`;
       summaryBox.classList.remove('hidden');
 
-      billSelect.innerHTML = '<option value="general">General Account Credit Balance (பொது நிலுவை வரவு)</option>';
+      billSelect.innerHTML = '<option value="general">Bulk / General Account Pending Balance (பொது நிலுவை & பழைய பாக்கி வரவு)</option>';
       const clientInvoices = invoices.filter(i => (i.client?.name || '').toLowerCase().trim() === clientName.toLowerCase().trim());
       
       clientInvoices.forEach(inv => {
@@ -1952,7 +2288,7 @@ const firebaseConfig = {
       const paymentEntry = {
         id: `PAY-${Date.now()}`,
         clientName,
-        billNo: (billNo === 'general') ? 'General Credit' : billNo,
+        billNo: (billNo === 'general') ? 'Bulk / Old Pending Account' : billNo,
         date,
         amount,
         mode,
@@ -1970,6 +2306,7 @@ const firebaseConfig = {
       showToast(`Received ₹${amount.toLocaleString('en-IN')} on ${date}!`, "💰");
       
       renderIncomeLedger();
+      renderPendingDuesTab();
       renderDashboard();
       renderClientsGrid();
       renderInvoicesList();
@@ -1999,7 +2336,7 @@ const firebaseConfig = {
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No payment receipts logged yet. Click "+ Receive Payment" to record client dues received on separate dates.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No payment receipts logged yet. Click "+ Receive Payment" to record bulk or partial dues received.</td></tr>`;
         return;
       }
 
@@ -2032,6 +2369,7 @@ const firebaseConfig = {
       await deleteDocFromFirestore('payments', id);
       showToast("Payment record deleted", "🗑️");
       renderIncomeLedger();
+      renderPendingDuesTab();
       renderDashboard();
       renderClientsGrid();
     }
@@ -2064,6 +2402,7 @@ const firebaseConfig = {
         profile,
         clients,
         invoices,
+        openingDues,
         paymentLedger
       };
 
@@ -2497,6 +2836,7 @@ const firebaseConfig = {
       previewInvoice(invoiceData.id);
       renderDashboard();
       renderInvoicesList();
+      renderPendingDuesTab();
     }
 
     async function upsertClientFromBill(name, phone, address) {
@@ -2582,6 +2922,7 @@ const firebaseConfig = {
       showToast("Invoice deleted", "🗑️");
       renderInvoicesList();
       renderDashboard();
+      renderPendingDuesTab();
     }
 
     /* ================= RENDER INVOICES TABLE ================= */
@@ -2680,7 +3021,10 @@ const firebaseConfig = {
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <button onclick="createBillForClient('${c.id}')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">+ Bill Client</button>
+            <div class="flex items-center gap-2">
+              <button onclick="createBillForClient('${c.id}')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">+ Bill</button>
+              <button onclick="openAddOldPendingModal('${c.name.replace(/'/g, "\\'")}')" class="text-xs font-semibold text-rose-600 hover:text-rose-800">+ Old Due</button>
+            </div>
             <div class="flex items-center gap-1">
               <button onclick="editClient('${c.id}')" class="p-1 text-slate-400 hover:text-amber-600 text-xs">Edit</button>
               <button onclick="deleteClient('${c.id}')" class="p-1 text-slate-400 hover:text-rose-600 text-xs">Delete</button>
@@ -2956,6 +3300,11 @@ const firebaseConfig = {
     window.editClient = editClient;
     window.deleteClient = deleteClient;
     window.createBillForClient = createBillForClient;
+    window.openAddOldPendingModal = openAddOldPendingModal;
+    window.closeAddOldPendingModal = closeAddOldPendingModal;
+    window.handleSaveOldPending = handleSaveOldPending;
+    window.deleteOpeningDueEntry = deleteOpeningDueEntry;
+    window.renderPendingDuesTab = renderPendingDuesTab;
     window.openReceivePaymentModal = openReceivePaymentModal;
     window.closeReceivePaymentModal = closeReceivePaymentModal;
     window.onPaymentClientChanged = onPaymentClientChanged;
